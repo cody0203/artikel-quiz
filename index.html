@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Der · Die · Das — German Article Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F4EE;
+      --surface: #FFFFFF;
+      --surface-subtle: #F0EDE5;
+      --border: #E3DED3;
+      --border-strong: #CEC7B8;
+      --ink: #1B1917;
+      --ink-secondary: #5C564E;
+      --ink-muted: #787168;
+
+      --der: #1D4ED8;
+      --der-bg: #EFF6FF;
+      --der-border: #BFDBFE;
+      --der-hover: #1E40AF;
+
+      --die: #BE123C;
+      --die-bg: #FFF1F2;
+      --die-border: #FECDD3;
+      --die-hover: #9F1239;
+
+      --das: #047857;
+      --das-bg: #ECFDF5;
+      --das-border: #A7F3D0;
+      --das-hover: #065F46;
+
+      --ok: #047857;
+      --ok-bg: #ECFDF5;
+      --ok-border: #A7F3D0;
+
+      --err: #BE123C;
+      --err-bg: #FFF1F2;
+      --err-border: #FECDD3;
+
+      --shadow-stage: 0 16px 40px -16px rgba(27, 25, 23, 0.09), 0 2px 6px -1px rgba(27, 25, 23, 0.04);
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top bar */
+    .topbar {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 24px 20px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .brand .dot-der { color: var(--der); }
+    .brand .dot-die { color: var(--die); }
+    .brand .dot-das { color: var(--das); }
+
+    .brand-meta {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .segmented button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .segmented button:hover {
+      color: var(--ink);
+    }
+
+    .segmented button.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(27, 25, 23, 0.08);
+    }
+
+    .toggle-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+    }
+
+    .toggle-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .toggle-btn[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    /* Main stage */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px 20px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-stage);
+      padding: 28px 32px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Progress rail */
+    .progress-rail {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--surface-subtle);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      transform: scaleX(0);
+      transform-origin: left center;
+      background: var(--ink);
+      transition: transform 320ms var(--ease-out);
+    }
+
+    /* Status row inside stage */
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 36px;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    .counter {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .level-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border);
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .filter-bar {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 4px 20px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .score-inline {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    .score-ok { color: var(--ok); }
+    .score-err { color: var(--err); }
+
+    /* Word prompt */
+    .word-area {
+      text-align: center;
+      padding: 16px 0 36px;
+      min-height: 176px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .word-line {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      transition: transform 260ms var(--ease-out), opacity 220ms ease;
+    }
+
+    .word-line.entering {
+      animation: wordIn 280ms var(--ease-out);
+    }
+
+    @keyframes wordIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .article-slot {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(2rem, 5.5vw, 3.25rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      min-width: 2.3ch;
+      text-align: center;
+      border-bottom: 2px dashed var(--border-strong);
+      color: var(--ink-muted);
+      line-height: 1.15;
+      padding: 0 4px 2px;
+      transition: color 180ms ease, border-color 180ms ease;
+    }
+
+    .article-slot.revealed {
+      border-bottom-style: solid;
+    }
+
+    .article-slot.is-der { color: var(--der); border-bottom-color: var(--der); }
+    .article-slot.is-die { color: var(--die); border-bottom-color: var(--die); }
+    .article-slot.is-das { color: var(--das); border-bottom-color: var(--das); }
+
+    .noun-text {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(2.25rem, 6vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--ink);
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .meaning {
+      margin: 14px 0 0;
+      font-size: 1.0625rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+      min-height: 1.5em;
+    }
+
+    .meaning.hidden-meaning {
+      opacity: 0;
+      user-select: none;
+    }
+
+    /* Feedback banner */
+    .feedback-row {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-align: center;
+      flex-wrap: wrap;
+    }
+
+    .feedback-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .feedback-pill.correct {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border-color: var(--ok-border);
+    }
+
+    .feedback-pill.wrong {
+      background: var(--err-bg);
+      color: var(--err);
+      border-color: var(--err-border);
+    }
+
+    .mnemonic-tag {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: var(--surface-subtle);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    /* Choice buttons */
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .choice-btn {
+      appearance: none;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 20px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 120ms var(--ease-out), border-color 150ms ease, background 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+    }
+
+    .choice-btn:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .choice-btn .choice-word {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .choice-btn .choice-sub {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .choice-btn .kbd {
+      position: absolute;
+      top: 9px;
+      right: 10px;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      line-height: 1.5;
+    }
+
+    .choice-btn[data-article="der"]:hover:not(:disabled) {
+      border-color: var(--der);
+      background: var(--der-bg);
+      color: var(--der);
+      transform: translateY(-1px);
+    }
+    .choice-btn[data-article="die"]:hover:not(:disabled) {
+      border-color: var(--die);
+      background: var(--die-bg);
+      color: var(--die);
+      transform: translateY(-1px);
+    }
+    .choice-btn[data-article="das"]:hover:not(:disabled) {
+      border-color: var(--das);
+      background: var(--das-bg);
+      color: var(--das);
+      transform: translateY(-1px);
+    }
+
+    .choice-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-btn.state-correct {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+    .choice-btn.state-correct .choice-sub { color: var(--ok); }
+
+    .choice-btn.state-wrong {
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: var(--err);
+    }
+    .choice-btn.state-wrong .choice-sub { color: var(--err); }
+
+    .choice-btn.state-dim {
+      opacity: 0.42;
+    }
+
+    /* Footer actions inside stage */
+    .stage-footer {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 44px;
+    }
+
+    .hint-keys {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    .next-btn, .primary-btn, .secondary-btn {
+      appearance: none;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      padding: 11px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 150ms ease, transform 120ms ease, border-color 150ms ease;
+    }
+
+    .next-btn, .primary-btn {
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 1px solid var(--ink);
+    }
+
+    .next-btn:hover, .primary-btn:hover {
+      background: #312E2A;
+    }
+
+    .next-btn:focus-visible, .primary-btn:focus-visible, .secondary-btn:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .next-btn[hidden] {
+      display: none;
+    }
+
+    .secondary-btn {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+
+    .secondary-btn:hover {
+      background: var(--surface-subtle);
+    }
+
+    /* Summary View */
+    .summary {
+      text-align: center;
+      padding: 8px 0 4px;
+    }
+
+    .summary h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 8px;
+    }
+
+    .summary-subtitle {
+      margin: 0 0 28px;
+      color: var(--ink-secondary);
+      font-size: 1rem;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .stat-box {
+      padding: 18px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .stat-value {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      margin-top: 6px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .stat-box.ok .stat-value { color: var(--ok); }
+    .stat-box.err .stat-value { color: var(--err); }
+
+    .summary-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .mistakes-section {
+      text-align: left;
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+    }
+
+    .mistakes-section h3 {
+      margin: 0 0 12px;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .mistake-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      max-height: 280px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mistake-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.9375rem;
+    }
+
+    .mistake-word {
+      font-weight: 600;
+    }
+
+    .mistake-word .art-der { color: var(--der); }
+    .mistake-word .art-die { color: var(--die); }
+    .mistake-word .art-das { color: var(--das); }
+
+    .mistake-meaning {
+      color: var(--ink-secondary);
+      font-weight: 400;
+      margin-left: 6px;
+      font-size: 0.875rem;
+    }
+
+    .mistake-picked {
+      font-size: 0.8125rem;
+      color: var(--err);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Footer attribution */
+    .page-footer {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+    }
+
+    .page-footer a {
+      color: var(--ink-secondary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Error state */
+    .error-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--err);
+    }
+
+    @media (max-width: 560px) {
+      .topbar {
+        padding: 18px 16px 8px;
+      }
+      main {
+        padding: 8px 16px 32px;
+      }
+      .stage {
+        padding: 22px 18px 24px;
+      }
+      .stage-header {
+        margin-bottom: 24px;
+      }
+      .word-area {
+        min-height: 148px;
+        padding: 10px 0 24px;
+      }
+      .choice-btn {
+        padding: 16px 8px;
+      }
+      .choice-btn .kbd {
+        display: none;
+      }
+      .hint-keys {
+        display: none;
+      }
+      .stage-footer {
+        justify-content: flex-end;
+      }
+      .stats-strip {
+        gap: 8px;
+      }
+      .stat-value {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1><span class="dot-der">Der</span> · <span class="dot-die">Die</span> · <span class="dot-das">Das</span></h1>
+      <span class="brand-meta" id="poolCount">330 danh từ</span>
+    </div>
+    <div class="controls">
+      <div class="segmented" role="group" aria-label="Số câu mỗi round" id="roundSizeGroup">
+        <button type="button" data-size="10">10</button>
+        <button type="button" data-size="20" class="active">20</button>
+        <button type="button" data-size="30">30</button>
+        <button type="button" data-size="50">50</button>
+        <button type="button" data-size="all">Tất cả</button>
+      </div>
+      <button type="button" class="toggle-btn" id="meaningToggle" aria-pressed="true" title="Hiện hoặc ẩn nghĩa tiếng Anh">
+        Nghĩa EN
+      </button>
+    </div>
+  </header>
+
+  <div class="filter-bar">
+    <div class="segmented" role="group" aria-label="Lọc theo trình độ CEFR" id="levelGroup">
+      <button type="button" data-level="ALL" class="active">Tất cả</button>
+      <button type="button" data-level="A1">A1</button>
+      <button type="button" data-level="A2">A2</button>
+      <button type="button" data-level="B1">B1</button>
+      <button type="button" data-level="B2">B2</button>
+      <button type="button" data-level="C1">C1</button>
+    </div>
+    <span class="filter-label" id="activePoolLabel">2.827 từ trong bộ lọc</span>
+  </div>
+
+  <main>
+    <section class="stage" aria-live="polite">
+      <div class="progress-rail">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <!-- Quiz View -->
+      <div id="quizView">
+        <div class="stage-header">
+          <span>
+            <span class="counter" id="questionCounter">Câu 1 / 20</span>
+            <span class="level-badge" id="levelBadge">A1</span>
+          </span>
+          <div class="score-inline">
+            <span class="score-ok" id="liveCorrect">Đúng: 0</span>
+            <span class="score-err" id="liveWrong">Sai: 0</span>
+          </div>
+        </div>
+
+        <div class="word-area">
+          <div class="word-line" id="wordLine">
+            <span class="article-slot" id="articleSlot">&nbsp;</span>
+            <h2 class="noun-text" id="nounText">Apfel</h2>
+          </div>
+          <p class="meaning" id="meaningText">apple</p>
+        </div>
+
+        <div class="feedback-row" id="feedbackRow"></div>
+
+        <div class="choices" id="choicesGroup">
+          <button type="button" class="choice-btn" data-article="der">
+            <span class="kbd">1</span>
+            <span class="choice-word">der</span>
+            <span class="choice-sub">Maskulinum</span>
+          </button>
+          <button type="button" class="choice-btn" data-article="die">
+            <span class="kbd">2</span>
+            <span class="choice-word">die</span>
+            <span class="choice-sub">Femininum</span>
+          </button>
+          <button type="button" class="choice-btn" data-article="das">
+            <span class="kbd">3</span>
+            <span class="choice-word">das</span>
+            <span class="choice-sub">Neutrum</span>
+          </button>
+        </div>
+
+        <div class="stage-footer">
+          <span class="hint-keys">Phím tắt: 1 (der) · 2 (die) · 3 (das) · Enter (tiếp)</span>
+          <button type="button" class="next-btn" id="nextBtn" hidden>Tiếp theo →</button>
+        </div>
+      </div>
+
+      <!-- Summary View -->
+      <div id="summaryView" class="summary" hidden>
+        <h2 id="summaryTitle">Hoàn thành round!</h2>
+        <p class="summary-subtitle" id="summarySubtitle"></p>
+
+        <div class="stats-strip">
+          <div class="stat-box ok">
+            <div class="stat-value" id="finalCorrect">0</div>
+            <div class="stat-label">Câu đúng</div>
+          </div>
+          <div class="stat-box err">
+            <div class="stat-value" id="finalWrong">0</div>
+            <div class="stat-label">Câu sai</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="finalAccuracy">0%</div>
+            <div class="stat-label">Độ chính xác</div>
+          </div>
+        </div>
+
+        <div class="summary-actions">
+          <button type="button" class="primary-btn" id="restartBtn">Chơi lại (xáo trộn mới)</button>
+          <button type="button" class="secondary-btn" id="retryMistakesBtn" hidden>Ôn lại các từ sai</button>
+        </div>
+
+        <div class="mistakes-section" id="mistakesSection" hidden>
+          <h3>Các từ cần ôn lại</h3>
+          <ul class="mistake-list" id="mistakeList"></ul>
+        </div>
+      </div>
+
+      <!-- Error View -->
+      <div id="errorView" class="error-state" hidden>
+        <p>Không tải được danh sách từ vựng. Hãy kiểm tra file <code>nouns.js</code> hoặc chạy <code>node crawl.mjs</code>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <span>Dữ liệu từ <a href="https://der-artikel.de/artikeltraining.html" target="_blank" rel="noopener noreferrer">der-artikel.de</a> + CEFR (xác thực bởi WiktionaryDE)</span>
+    <span>Mẹo nhớ: der = Superhero · die = Queen · das = Baby</span>
+  </footer>
+
+  <script src="nouns.js"></script>
+  <script>
+    (function () {
+      const MNEMONICS = {
+        der: 'Superhero (Maskulinum)',
+        die: 'Queen (Femininum)',
+        das: 'German Baby (Neutrum)'
+      };
+
+      let allNouns = [];
+      let selectedLevel = 'ALL';
+      let roundSize = 20;
+      let showMeaning = true;
+
+      let deck = [];
+      let currentIndex = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+      let mistakes = [];
+      let answered = false;
+      let autoAdvanceTimer = null;
+
+      // DOM refs
+      const poolCountEl = document.getElementById('poolCount');
+      const roundSizeGroup = document.getElementById('roundSizeGroup');
+      const levelGroup = document.getElementById('levelGroup');
+      const activePoolLabel = document.getElementById('activePoolLabel');
+      const meaningToggle = document.getElementById('meaningToggle');
+      const progressFill = document.getElementById('progressFill');
+
+      const quizView = document.getElementById('quizView');
+      const summaryView = document.getElementById('summaryView');
+      const errorView = document.getElementById('errorView');
+
+      const questionCounter = document.getElementById('questionCounter');
+      const levelBadge = document.getElementById('levelBadge');
+      const liveCorrect = document.getElementById('liveCorrect');
+      const liveWrong = document.getElementById('liveWrong');
+
+      const wordLine = document.getElementById('wordLine');
+      const articleSlot = document.getElementById('articleSlot');
+      const nounText = document.getElementById('nounText');
+      const meaningText = document.getElementById('meaningText');
+      const feedbackRow = document.getElementById('feedbackRow');
+      const choiceButtons = Array.from(document.querySelectorAll('.choice-btn'));
+      const nextBtn = document.getElementById('nextBtn');
+
+      const summaryTitle = document.getElementById('summaryTitle');
+      const summarySubtitle = document.getElementById('summarySubtitle');
+      const finalCorrect = document.getElementById('finalCorrect');
+      const finalWrong = document.getElementById('finalWrong');
+      const finalAccuracy = document.getElementById('finalAccuracy');
+      const restartBtn = document.getElementById('restartBtn');
+      const retryMistakesBtn = document.getElementById('retryMistakesBtn');
+      const mistakesSection = document.getElementById('mistakesSection');
+      const mistakeList = document.getElementById('mistakeList');
+
+      // Fisher-Yates shuffle (returns a fresh shuffled copy)
+      function shuffle(items) {
+        const arr = items.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function clearTimer() {
+        if (autoAdvanceTimer) {
+          clearTimeout(autoAdvanceTimer);
+          autoAdvanceTimer = null;
+        }
+      }
+
+      function getFilteredPool() {
+        if (selectedLevel === 'ALL') return allNouns;
+        return allNouns.filter((n) => n.level === selectedLevel);
+      }
+
+      function updatePoolLabels() {
+        const pool = getFilteredPool();
+        poolCountEl.textContent = `${allNouns.length.toLocaleString('vi-VN')} danh từ`;
+        activePoolLabel.textContent = selectedLevel === 'ALL'
+          ? `${pool.length.toLocaleString('vi-VN')} từ (A1–C1)`
+          : `${pool.length.toLocaleString('vi-VN')} từ trình độ ${selectedLevel}`;
+      }
+
+      function startRound(customPool) {
+        clearTimer();
+        const source = Array.isArray(customPool) && customPool.length > 0 ? customPool : getFilteredPool();
+        const shuffled = shuffle(source);
+        const count = customPool
+          ? shuffled.length
+          : (roundSize === 'all' ? shuffled.length : Math.min(roundSize, shuffled.length));
+
+        deck = shuffled.slice(0, count);
+        currentIndex = 0;
+        correctCount = 0;
+        wrongCount = 0;
+        mistakes = [];
+        answered = false;
+
+        summaryView.hidden = true;
+        errorView.hidden = true;
+        quizView.hidden = false;
+
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        clearTimer();
+        answered = false;
+        const item = deck[currentIndex];
+        const total = deck.length;
+
+        questionCounter.textContent = `Câu ${currentIndex + 1} / ${total}`;
+        levelBadge.textContent = item.level || 'A1';
+        levelBadge.hidden = !item.level;
+        liveCorrect.textContent = `Đúng: ${correctCount}`;
+        liveWrong.textContent = `Sai: ${wrongCount}`;
+        progressFill.style.transform = `scaleX(${currentIndex / total})`;
+
+        articleSlot.textContent = '\u00A0';
+        articleSlot.className = 'article-slot';
+        nounText.textContent = item.word;
+        meaningText.textContent = item.meaning || '';
+        meaningText.classList.toggle('hidden-meaning', !showMeaning);
+
+        wordLine.classList.remove('entering');
+        void wordLine.offsetWidth;
+        wordLine.classList.add('entering');
+
+        feedbackRow.innerHTML = '';
+        nextBtn.hidden = true;
+
+        choiceButtons.forEach((btn) => {
+          btn.disabled = false;
+          btn.className = 'choice-btn';
+        });
+      }
+
+      function handleAnswer(selectedArticle) {
+        if (answered || quizView.hidden) return;
+        answered = true;
+
+        const item = deck[currentIndex];
+        const isCorrect = selectedArticle === item.article;
+
+        if (isCorrect) {
+          correctCount++;
+        } else {
+          wrongCount++;
+          mistakes.push({ ...item, picked: selectedArticle });
+        }
+
+        liveCorrect.textContent = `Đúng: ${correctCount}`;
+        liveWrong.textContent = `Sai: ${wrongCount}`;
+        progressFill.style.transform = `scaleX(${(currentIndex + 1) / deck.length})`;
+
+        // Reveal true article
+        articleSlot.textContent = item.article;
+        articleSlot.className = `article-slot revealed is-${item.article}`;
+
+        // Update buttons
+        choiceButtons.forEach((btn) => {
+          btn.disabled = true;
+          const art = btn.dataset.article;
+          if (art === item.article) {
+            btn.classList.add('state-correct');
+          } else if (art === selectedArticle && !isCorrect) {
+            btn.classList.add('state-wrong');
+          } else {
+            btn.classList.add('state-dim');
+          }
+        });
+
+        // Show feedback
+        const pill = document.createElement('span');
+        pill.className = `feedback-pill ${isCorrect ? 'correct' : 'wrong'}`;
+        pill.textContent = isCorrect
+          ? `Chính xác! ${item.article} ${item.word}`
+          : `Chưa đúng — đáp án là "${item.article} ${item.word}"`;
+
+        const tag = document.createElement('span');
+        tag.className = 'mnemonic-tag';
+        tag.textContent = MNEMONICS[item.article];
+
+        feedbackRow.innerHTML = '';
+        feedbackRow.appendChild(pill);
+        feedbackRow.appendChild(tag);
+
+        nextBtn.textContent = currentIndex === deck.length - 1 ? 'Xem kết quả →' : 'Tiếp theo →';
+        nextBtn.hidden = false;
+
+        if (isCorrect) {
+          autoAdvanceTimer = setTimeout(() => {
+            goNext();
+          }, 950);
+        }
+      }
+
+      function goNext() {
+        clearTimer();
+        if (!answered) return;
+        if (currentIndex + 1 < deck.length) {
+          currentIndex++;
+          renderQuestion();
+        } else {
+          showSummary();
+        }
+      }
+
+      function showSummary() {
+        clearTimer();
+        quizView.hidden = true;
+        summaryView.hidden = false;
+        progressFill.style.transform = 'scaleX(1)';
+
+        const total = deck.length;
+        const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+        finalCorrect.textContent = String(correctCount);
+        finalWrong.textContent = String(wrongCount);
+        finalAccuracy.textContent = `${pct}%`;
+
+        if (pct === 100) {
+          summaryTitle.textContent = 'Xuất sắc! 100% chính xác';
+          summarySubtitle.textContent = `Bạn trả lời đúng toàn bộ ${total} danh từ trong round này.`;
+        } else if (pct >= 80) {
+          summaryTitle.textContent = 'Rất tốt!';
+          summarySubtitle.textContent = `Bạn đúng ${correctCount}/${total} câu. Chỉ còn vài từ cần nhớ kỹ hơn.`;
+        } else if (pct >= 50) {
+          summaryTitle.textContent = 'Khởi đầu ổn đấy!';
+          summarySubtitle.textContent = `Bạn đúng ${correctCount}/${total} câu. Thử ôn lại các từ sai ngay bên dưới nhé.`;
+        } else {
+          summaryTitle.textContent = 'Cứ kiên nhẫn nhé!';
+          summarySubtitle.textContent = `Bạn đúng ${correctCount}/${total} câu. Hãy tưởng tượng nhân vật (Superhero / Queen / Baby) cho các từ sai.`;
+        }
+
+        if (mistakes.length > 0) {
+          retryMistakesBtn.hidden = false;
+          retryMistakesBtn.textContent = `Ôn lại ${mistakes.length} từ sai`;
+          mistakesSection.hidden = false;
+          mistakeList.innerHTML = '';
+          mistakes.forEach((m) => {
+            const li = document.createElement('li');
+            li.className = 'mistake-item';
+
+            const left = document.createElement('span');
+            left.className = 'mistake-word';
+            left.innerHTML = `<span class="art-${m.article}">${m.article}</span> ${escapeHtml(m.word)}`
+              + (m.meaning ? `<span class="mistake-meaning">— ${escapeHtml(m.meaning)}</span>` : '');
+
+            const right = document.createElement('span');
+            right.className = 'mistake-picked';
+            right.textContent = `Bạn chọn: ${m.picked}`;
+
+            li.appendChild(left);
+            li.appendChild(right);
+            mistakeList.appendChild(li);
+          });
+        } else {
+          retryMistakesBtn.hidden = true;
+          mistakesSection.hidden = true;
+        }
+
+        restartBtn.focus();
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Event listeners
+      choiceButtons.forEach((btn) => {
+        btn.addEventListener('click', () => handleAnswer(btn.dataset.article));
+      });
+
+      nextBtn.addEventListener('click', goNext);
+
+      restartBtn.addEventListener('click', () => startRound());
+
+      retryMistakesBtn.addEventListener('click', () => {
+        const missedWords = mistakes.map(({ article, word, meaning, level }) => ({ article, word, meaning, level }));
+        startRound(missedWords);
+      });
+
+      levelGroup.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-level]');
+        if (!btn) return;
+        selectedLevel = btn.dataset.level;
+        levelGroup.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+        updatePoolLabels();
+        startRound();
+      });
+
+      roundSizeGroup.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-size]');
+        if (!btn) return;
+        const val = btn.dataset.size;
+        roundSize = val === 'all' ? 'all' : Number(val);
+        roundSizeGroup.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+        startRound();
+      });
+
+      meaningToggle.addEventListener('click', () => {
+        showMeaning = !showMeaning;
+        meaningToggle.setAttribute('aria-pressed', String(showMeaning));
+        meaningText.classList.toggle('hidden-meaning', !showMeaning);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (!quizView.hidden) {
+          if (!answered) {
+            if (e.key === '1') handleAnswer('der');
+            else if (e.key === '2') handleAnswer('die');
+            else if (e.key === '3') handleAnswer('das');
+          } else if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            goNext();
+          }
+        } else if (!summaryView.hidden && e.key === 'Enter') {
+          if (document.activeElement === retryMistakesBtn) return;
+          e.preventDefault();
+          startRound();
+        }
+      });
+
+      // Boot
+      async function init() {
+        if (Array.isArray(window.ARTIKEL_NOUNS) && window.ARTIKEL_NOUNS.length > 0) {
+          allNouns = window.ARTIKEL_NOUNS;
+        } else {
+          try {
+            const res = await fetch('nouns.json');
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            allNouns = await res.json();
+          } catch (err) {
+            quizView.hidden = true;
+            errorView.hidden = false;
+            return;
+          }
+        }
+        updatePoolLabels();
+        startRound();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

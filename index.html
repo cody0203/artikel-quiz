@@ -242,6 +242,28 @@
       vertical-align: middle;
     }
 
+    .phase-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .phase-badge.is-learn {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FCD34D;
+    }
+
+    .phase-badge.is-test {
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border);
+    }
+
     .filter-bar {
       width: 100%;
       max-width: 760px;
@@ -258,6 +280,330 @@
       font-size: 0.8125rem;
       font-weight: 600;
       color: var(--ink-muted);
+    }
+
+    .mode-row {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Article Signals Cheat Sheet */
+    .signals-sheet {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto 12px;
+      padding: 0 20px;
+    }
+
+    .signals-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.875rem;
+    }
+
+    .signals-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .signals-art {
+      font-family: 'Newsreader', Georgia, serif;
+      font-weight: 700;
+      font-size: 1rem;
+      min-width: 34px;
+    }
+
+    .signals-art.is-der { color: var(--der); }
+    .signals-art.is-die { color: var(--die); }
+    .signals-art.is-das { color: var(--das); }
+
+    .signals-list {
+      color: var(--ink);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    .signals-note {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Highlighted signal ending inside noun */
+    .signal-hl {
+      border-radius: 6px;
+      padding: 0 3px;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .signal-hl.is-der { background: var(--der-bg); color: var(--der); }
+    .signal-hl.is-die { background: var(--die-bg); color: var(--die); }
+    .signal-hl.is-das { background: var(--das-bg); color: var(--das); }
+
+    /* Superhero Poster / Collage Scene Card */
+    .scene-box {
+      margin: 14px 0 20px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+      transition: background 200ms ease, border-color 200ms ease;
+    }
+
+    .scene-box.is-der {
+      background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+      border-color: #93C5FD;
+    }
+
+    .scene-box.is-die {
+      background: linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%);
+      border-color: #FDA4AF;
+    }
+
+    .scene-box.is-das {
+      background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+      border-color: #6EE7B7;
+    }
+
+    .scene-box[hidden] {
+      display: none;
+    }
+
+    .scene-visual {
+      display: grid;
+      grid-template-columns: 96px 1fr 124px;
+      gap: 16px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .scene-char-card {
+      width: 96px;
+      height: 104px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 8px 20px -8px rgba(27, 25, 23, 0.18);
+      transform: rotate(-2deg);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .scene-char-card svg {
+      width: 78px;
+      height: 78px;
+      display: block;
+    }
+
+    .scene-char-label {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-top: -2px;
+      padding-bottom: 4px;
+    }
+
+    .scene-box.is-der .scene-char-label { color: var(--der); }
+    .scene-box.is-die .scene-char-label { color: var(--die); }
+    .scene-box.is-das .scene-char-label { color: var(--das); }
+
+    .scene-photo-card {
+      width: 124px;
+      height: 104px;
+      border-radius: 12px;
+      border: 4px solid #FFFFFF;
+      background: #FFFFFF;
+      box-shadow: 0 10px 24px -8px rgba(27, 25, 23, 0.22);
+      transform: rotate(2.2deg);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .scene-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .scene-photo-fallback {
+      padding: 8px;
+      text-align: center;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .scene-body {
+      min-width: 0;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 12px -6px rgba(27, 25, 23, 0.12);
+    }
+
+    .scene-story {
+      margin: 0 0 10px;
+      font-size: 0.9375rem;
+      line-height: 1.48;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .scene-story strong {
+      font-weight: 700;
+    }
+
+    .scene-story strong.is-der { color: var(--der); }
+    .scene-story strong.is-die { color: var(--die); }
+    .scene-story strong.is-das { color: var(--das); }
+
+    .scene-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .scene-mini-btn {
+      appearance: none;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .scene-mini-btn:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+      background: var(--surface);
+    }
+
+    .scene-saved-badge {
+      font-size: 0.75rem;
+      color: var(--ok);
+      font-weight: 600;
+    }
+
+    .scene-edit-row {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .scene-edit-row[hidden] {
+      display: none;
+    }
+
+    .scene-input {
+      flex: 1;
+      font-family: inherit;
+      font-size: 0.875rem;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .scene-input:focus {
+      outline: 2px solid var(--ink);
+      outline-offset: 1px;
+    }
+
+    .scene-save-btn {
+      appearance: none;
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #FFFFFF;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .scene-save-btn:hover {
+      background: #312E2A;
+    }
+
+    @media (max-width: 560px) {
+      .scene-box {
+        padding: 14px;
+      }
+      .scene-visual {
+        grid-template-columns: 76px 1fr;
+        gap: 12px;
+      }
+      .scene-char-card {
+        width: 76px;
+        height: 84px;
+      }
+      .scene-char-card svg {
+        width: 60px;
+        height: 60px;
+      }
+      .scene-photo-card {
+        grid-column: 1 / -1;
+        width: 100%;
+        height: 120px;
+        transform: none;
+      }
+    }
+
+    .reset-link {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+
+    .reset-link:hover {
+      color: var(--ink);
     }
 
     .score-inline {
@@ -337,14 +683,60 @@
       color: var(--ink);
       margin: 0;
       overflow-wrap: anywhere;
+      cursor: pointer;
+    }
+
+    .noun-text:hover {
+      opacity: 0.85;
+    }
+
+    .audio-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .audio-btn {
+      appearance: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 150ms ease, color 150ms ease, background 150ms ease, transform 120ms ease;
+    }
+
+    .audio-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+      background: var(--surface-subtle);
+      transform: scale(1.04);
+    }
+
+    .audio-btn:active {
+      transform: scale(0.97);
+    }
+
+    .audio-btn.speaking {
+      border-color: var(--der);
+      color: var(--der);
+      background: var(--der-bg);
     }
 
     .meaning {
-      margin: 14px 0 0;
+      margin: 10px 0 0;
       font-size: 1.0625rem;
       color: var(--ink-secondary);
       font-weight: 500;
       min-height: 1.5em;
+      transition: opacity 150ms ease;
     }
 
     .meaning.hidden-meaning {
@@ -754,11 +1146,48 @@
         <button type="button" data-size="50">50</button>
         <button type="button" data-size="all">Tất cả</button>
       </div>
+      <button type="button" class="toggle-btn" id="soundToggle" aria-pressed="true" title="Tự động phát âm tiếng Đức">
+        Âm thanh
+      </button>
       <button type="button" class="toggle-btn" id="meaningToggle" aria-pressed="true" title="Hiện hoặc ẩn nghĩa tiếng Anh">
         Nghĩa EN
       </button>
     </div>
   </header>
+
+  <div class="mode-row">
+    <div class="segmented" role="group" aria-label="Chế độ luyện tập" id="modeGroup">
+      <button type="button" data-mode="mix" class="active">Tổng hợp</button>
+      <button type="button" data-mode="signals">Article Signals</button>
+      <button type="button" data-mode="superhero">Superhero</button>
+    </div>
+    <div class="controls">
+      <button type="button" class="toggle-btn" id="learnFirstToggle" aria-pressed="true" title="Hiện hình nhân vật cho từ mới trước, các lần sau mới ẩn để kiểm tra">
+        Học trước → Test
+      </button>
+      <button type="button" class="toggle-btn" id="signalsSheetToggle" aria-pressed="false" title="Xem bảng 23 đuôi tín hiệu">
+        Bảng 23 đuôi
+      </button>
+    </div>
+  </div>
+
+  <div class="signals-sheet" id="signalsSheet" hidden>
+    <div class="signals-card">
+      <div class="signals-row">
+        <span class="signals-art is-die">die</span>
+        <span class="signals-list">-heit · -ung · -keit · -ei · -schaft · -ion · -ie · -tät · -ik · +ur · +e</span>
+      </div>
+      <div class="signals-row">
+        <span class="signals-art is-das">das</span>
+        <span class="signals-list">-tum · -chen · -ma · -ment · -um · -lein · +nis</span>
+      </div>
+      <div class="signals-row">
+        <span class="signals-art is-der">der</span>
+        <span class="signals-list">-ig · -ling · -or · -ismus · +er</span>
+      </div>
+      <div class="signals-note">Dấu (+) là đuôi phổ biến nhưng có ngoại lệ — các từ ngoại lệ &amp; không có đuôi nằm trong chế độ Superhero.</div>
+    </div>
+  </div>
 
   <div class="filter-bar">
     <div class="segmented" role="group" aria-label="Lọc theo trình độ CEFR" id="levelGroup">
@@ -784,6 +1213,7 @@
           <span>
             <span class="counter" id="questionCounter">Câu 1 / 20</span>
             <span class="level-badge" id="levelBadge">A1</span>
+            <span class="phase-badge is-learn" id="phaseBadge">Học mới</span>
           </span>
           <div class="score-inline">
             <span class="score-ok" id="liveCorrect">Đúng: 0</span>
@@ -794,33 +1224,61 @@
         <div class="word-area">
           <div class="word-line" id="wordLine">
             <span class="article-slot" id="articleSlot">&nbsp;</span>
-            <h2 class="noun-text" id="nounText">Apfel</h2>
+            <h2 class="noun-text" id="nounText" title="Bấm vào từ để xem nghĩa">Apfel</h2>
+          </div>
+          <div class="audio-row">
+            <button type="button" class="audio-btn" id="speakBtn" aria-label="Nghe phát âm tiếng Đức" title="Nghe phát âm (phím R)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+            </button>
           </div>
           <p class="meaning" id="meaningText">apple</p>
         </div>
 
         <div class="feedback-row" id="feedbackRow"></div>
 
+        <div class="scene-box" id="sceneBox" hidden>
+          <div class="scene-visual">
+            <div class="scene-char-card" id="sceneCharCard" aria-hidden="true"></div>
+            <div class="scene-body">
+              <p class="scene-story" id="sceneStory"></p>
+              <div class="scene-actions">
+                <button type="button" class="scene-mini-btn" id="rerollSceneBtn">Đổi cảnh khác</button>
+                <button type="button" class="scene-mini-btn" id="editSceneToggleBtn">Tự sửa cảnh</button>
+                <span class="scene-saved-badge" id="sceneSavedBadge" hidden>Đã lưu</span>
+              </div>
+            </div>
+            <div class="scene-photo-card" id="scenePhotoCard"></div>
+          </div>
+          <div class="scene-edit-row" id="sceneEditRow" hidden>
+            <input type="text" class="scene-input" id="sceneInput" placeholder="Gõ cảnh tưởng tượng của bạn..." autocomplete="off">
+            <button type="button" class="scene-save-btn" id="sceneSaveBtn">Lưu</button>
+          </div>
+        </div>
+
         <div class="choices" id="choicesGroup">
           <button type="button" class="choice-btn" data-article="der">
-            <span class="kbd">1</span>
+            <span class="kbd">1 · F</span>
             <span class="choice-word">der</span>
             <span class="choice-sub">Maskulinum</span>
           </button>
           <button type="button" class="choice-btn" data-article="die">
-            <span class="kbd">2</span>
+            <span class="kbd">2 · J</span>
             <span class="choice-word">die</span>
             <span class="choice-sub">Femininum</span>
           </button>
           <button type="button" class="choice-btn" data-article="das">
-            <span class="kbd">3</span>
+            <span class="kbd">3 · ␣</span>
             <span class="choice-word">das</span>
             <span class="choice-sub">Neutrum</span>
           </button>
         </div>
 
         <div class="stage-footer">
-          <span class="hint-keys">Phím tắt: 1 (der) · 2 (die) · 3 (das) · Enter (tiếp)</span>
+          <span class="hint-keys">Phím tắt: 1/F (der) · 2/J (die) · 3/Space (das) · R (nghe) · Enter (tiếp)</span>
           <button type="button" class="next-btn" id="nextBtn" hidden>Tiếp theo →</button>
         </div>
       </div>
@@ -865,22 +1323,186 @@
 
   <footer class="page-footer">
     <span>Dữ liệu từ <a href="https://der-artikel.de/artikeltraining.html" target="_blank" rel="noopener noreferrer">der-artikel.de</a> + CEFR (xác thực bởi WiktionaryDE)</span>
-    <span>Mẹo nhớ: der = Superhero · die = Queen · das = Baby</span>
+    <span>
+      <span id="masteredStatus">Đã nhớ: 0 từ</span> ·
+      <button type="button" class="reset-link" id="resetProgressBtn">Reset tiến độ</button>
+    </span>
   </footer>
 
   <script src="nouns.js"></script>
   <script>
     (function () {
       const MNEMONICS = {
-        der: 'Superhero (Maskulinum)',
-        die: 'Queen (Femininum)',
-        das: 'German Baby (Neutrum)'
+        der: 'Superhero (der)',
+        die: 'Queen (die)',
+        das: 'German Baby (das)'
       };
 
+      const SCENE_TEMPLATES = {
+        der: [
+          (w, m) => `<strong>Siêu anh hùng</strong> đang tung hứng một <strong>${w}</strong>${m} khổng lồ màu vàng chói giữa phố.`,
+          (w, m) => `<strong>Siêu anh hùng</strong> dùng áo choàng quấn chặt <strong>${w}</strong>${m} rồi bay vút lên nóc nhà.`,
+          (w, m) => `<strong>Siêu anh hùng</strong> mộng du lúc 3 giờ sáng và hét ầm lên với <strong>${w}</strong>${m}.`,
+          (w, m) => `<strong>Siêu anh hùng</strong> đội hẳn <strong>${w}</strong>${m} lên đầu làm mũ bảo hiểm khi đi giải cứu thế giới.`,
+          (w, m) => `<strong>Siêu anh hùng</strong> bị vấp ngã ngay trước mặt đám đông chỉ vì <strong>${w}</strong>${m}.`
+        ],
+        die: [
+          (w, m) => `<strong>Nữ hoàng</strong> tự hào trưng bày bộ sưu tập <strong>${w}</strong>${m} màu hồng lớn nhất thế giới.`,
+          (w, m) => `<strong>Nữ hoàng</strong> đặt <strong>${w}</strong>${m} lên ngay chiếc vương miện vàng và cười phá lên.`,
+          (w, m) => `<strong>Nữ hoàng</strong> gõ quyền trượng cái "cốp" biến cả cung điện thành <strong>${w}</strong>${m}.`,
+          (w, m) => `<strong>Nữ hoàng</strong> lén giấu <strong>${w}</strong>${m} dưới ngai vàng để không ai biết.`,
+          (w, m) => `<strong>Nữ hoàng</strong> tổ chức đại tiệc hoàng gia chỉ để khoe <strong>${w}</strong>${m} biết hát.`
+        ],
+        das: [
+          (w, m) => `<strong>Em bé người Đức</strong> mũm mĩm đang ôm chặt <strong>${w}</strong>${m} và cười khanh khách.`,
+          (w, m) => `<strong>Em bé người Đức</strong> trèo thẳng lên <strong>${w}</strong>${m} rồi nhún nhảy làm rung cả phòng.`,
+          (w, m) => `<strong>Em bé người Đức</strong> đánh rơi núm ti vào trong <strong>${w}</strong>${m} rồi khóc ầm ĩ.`,
+          (w, m) => `<strong>Em bé người Đức</strong> vẽ nguệch ngoạc khắp <strong>${w}</strong>${m} bằng bút màu xanh.`,
+          (w, m) => `<strong>Em bé người Đức</strong> ngủ khò khò ngon lành ngay trên <strong>${w}</strong>${m}.`
+        ]
+      };
+
+      const CHARACTER_SVGS = {
+        der: `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 74L24 44H56L64 74H16Z" fill="#1D4ED8"/>
+          <path d="M22 46L10 68L22 72L26 52Z" fill="#1E3A8A"/>
+          <path d="M58 46L70 68L58 72L54 52Z" fill="#1E3A8A"/>
+          <circle cx="40" cy="30" r="15" fill="#FDE6C4"/>
+          <path d="M25 27C25 18 32 13 40 13C48 13 55 18 55 27H25Z" fill="#1E293B"/>
+          <rect x="26" y="25" width="28" height="8" rx="4" fill="#1D4ED8"/>
+          <circle cx="34" cy="29" r="2.2" fill="#FFFFFF"/>
+          <circle cx="46" cy="29" r="2.2" fill="#FFFFFF"/>
+          <path d="M35 37C37.5 39.5 42.5 39.5 45 37" stroke="#9A3412" stroke-width="2" stroke-linecap="round"/>
+          <path d="M40 50L35 60H41L38 69L47 57H41L44 50H40Z" fill="#FACC15"/>
+        </svg>`,
+        die: `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 74L26 46H54L62 74H18Z" fill="#BE123C"/>
+          <path d="M28 46L40 56L52 46" fill="#FFE4E6"/>
+          <circle cx="40" cy="33" r="14" fill="#FDE6C4"/>
+          <path d="M24 34C24 22 31 18 40 18C49 18 56 22 56 34C54 27 48 24 40 24C32 24 26 27 24 34Z" fill="#451A03"/>
+          <path d="M26 22L29 10L36 17L40 8L44 17L51 10L54 22H26Z" fill="#F59E0B" stroke="#B45309" stroke-width="1.5" stroke-linejoin="round"/>
+          <circle cx="40" cy="17" r="2" fill="#BE123C"/>
+          <circle cx="34.5" cy="33" r="2" fill="#1B1917"/>
+          <circle cx="45.5" cy="33" r="2" fill="#1B1917"/>
+          <path d="M36 40C38 42 42 42 44 40" stroke="#BE123C" stroke-width="2" stroke-linecap="round"/>
+        </svg>`,
+        das: `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 74C20 58 28 50 40 50C52 50 60 58 60 74H20Z" fill="#047857"/>
+          <path d="M29 51C32 61 48 61 51 51" fill="#ECFDF5" stroke="#065F46" stroke-width="1.5"/>
+          <circle cx="40" cy="35" r="16" fill="#FDE6C4"/>
+          <circle cx="24" cy="35" r="3.5" fill="#FDE6C4"/>
+          <circle cx="56" cy="35" r="3.5" fill="#FDE6C4"/>
+          <path d="M36 19C38 14 44 14 43 19C46 16 48 19 45 21" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="33.5" cy="34" r="2.3" fill="#1B1917"/>
+          <circle cx="46.5" cy="34" r="2.3" fill="#1B1917"/>
+          <circle cx="29" cy="39" r="3" fill="#FDA4AF" opacity="0.65"/>
+          <circle cx="51" cy="39" r="3" fill="#FDA4AF" opacity="0.65"/>
+          <circle cx="40" cy="43" r="4" fill="#10B981" stroke="#065F46" stroke-width="1.5"/>
+          <circle cx="40" cy="43" r="1.5" fill="#ECFDF5"/>
+        </svg>`
+      };
+
+      const PHOTO_CACHE_KEY = 'artikel_quiz_photos_v1';
+      let photoCache = loadStore(PHOTO_CACHE_KEY);
+      let activePhotoWord = '';
+      let currentSceneVariant = 0;
+
+      const SIGNALS = [
+        { suffix: 'schaft', article: 'die', soft: false },
+        { suffix: 'heit', article: 'die', soft: false },
+        { suffix: 'keit', article: 'die', soft: false },
+        { suffix: 'tät', article: 'die', soft: false },
+        { suffix: 'ung', article: 'die', soft: false },
+        { suffix: 'ion', article: 'die', soft: false },
+        { suffix: 'ei', article: 'die', soft: false },
+        { suffix: 'ie', article: 'die', soft: false },
+        { suffix: 'ik', article: 'die', soft: false },
+        { suffix: 'ur', article: 'die', soft: true },
+        { suffix: 'e', article: 'die', soft: true },
+        { suffix: 'chen', article: 'das', soft: false },
+        { suffix: 'lein', article: 'das', soft: false },
+        { suffix: 'ment', article: 'das', soft: false },
+        { suffix: 'tum', article: 'das', soft: false },
+        { suffix: 'nis', article: 'das', soft: true },
+        { suffix: 'ma', article: 'das', soft: false },
+        { suffix: 'um', article: 'das', soft: false },
+        { suffix: 'ismus', article: 'der', soft: false },
+        { suffix: 'ling', article: 'der', soft: false },
+        { suffix: 'ig', article: 'der', soft: false },
+        { suffix: 'or', article: 'der', soft: false },
+        { suffix: 'er', article: 'der', soft: true }
+      ].sort((a, b) => b.suffix.length - a.suffix.length);
+
+      const STATS_KEY = 'artikel_quiz_stats_v1';
+      const SCENES_KEY = 'artikel_quiz_scenes_v1';
+
+      function loadStore(key) {
+        try {
+          return JSON.parse(localStorage.getItem(key) || '{}') || {};
+        } catch {
+          return {};
+        }
+      }
+
+      function saveStore(key, data) {
+        try {
+          localStorage.setItem(key, JSON.stringify(data));
+        } catch {}
+      }
+
+      let wordStats = loadStore(STATS_KEY);
+      let wordScenes = loadStore(SCENES_KEY);
+
+      function detectSignal(word) {
+        const lower = word.toLowerCase();
+        for (const sig of SIGNALS) {
+          if (lower.endsWith(sig.suffix) && lower.length > sig.suffix.length + 1) {
+            return sig;
+          }
+        }
+        return null;
+      }
+
       let allNouns = [];
+      let selectedMode = 'mix';
       let selectedLevel = 'ALL';
       let roundSize = 20;
       let showMeaning = true;
+      let soundEnabled = true;
+      let learnFirstEnabled = true;
+      let currentIsLearnStep = false;
+      let meaningRevealedForWord = false;
+      let germanVoice = null;
+
+      function pickGermanVoice() {
+        if (!('speechSynthesis' in window)) return;
+        const voices = window.speechSynthesis.getVoices();
+        germanVoice =
+          voices.find((v) => v.lang === 'de-DE' && /natural|online|google|katja|conrad|anna/i.test(v.name)) ||
+          voices.find((v) => v.lang === 'de-DE') ||
+          voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('de')) ||
+          null;
+      }
+
+      if ('speechSynthesis' in window) {
+        pickGermanVoice();
+        window.speechSynthesis.onvoiceschanged = pickGermanVoice;
+      }
+
+      function speakGerman(text) {
+        if (!('speechSynthesis' in window) || !text) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'de-DE';
+          utter.rate = 0.92;
+          if (germanVoice) utter.voice = germanVoice;
+          speakBtn.classList.add('speaking');
+          utter.onend = () => speakBtn.classList.remove('speaking');
+          utter.onerror = () => speakBtn.classList.remove('speaking');
+          window.speechSynthesis.speak(utter);
+        } catch {}
+      }
 
       let deck = [];
       let currentIndex = 0;
@@ -893,9 +1515,15 @@
       // DOM refs
       const poolCountEl = document.getElementById('poolCount');
       const roundSizeGroup = document.getElementById('roundSizeGroup');
+      const modeGroup = document.getElementById('modeGroup');
+      const learnFirstToggle = document.getElementById('learnFirstToggle');
+      const signalsSheetToggle = document.getElementById('signalsSheetToggle');
+      const signalsSheet = document.getElementById('signalsSheet');
       const levelGroup = document.getElementById('levelGroup');
       const activePoolLabel = document.getElementById('activePoolLabel');
+      const soundToggle = document.getElementById('soundToggle');
       const meaningToggle = document.getElementById('meaningToggle');
+      const speakBtn = document.getElementById('speakBtn');
       const progressFill = document.getElementById('progressFill');
 
       const quizView = document.getElementById('quizView');
@@ -904,6 +1532,7 @@
 
       const questionCounter = document.getElementById('questionCounter');
       const levelBadge = document.getElementById('levelBadge');
+      const phaseBadge = document.getElementById('phaseBadge');
       const liveCorrect = document.getElementById('liveCorrect');
       const liveWrong = document.getElementById('liveWrong');
 
@@ -912,6 +1541,16 @@
       const nounText = document.getElementById('nounText');
       const meaningText = document.getElementById('meaningText');
       const feedbackRow = document.getElementById('feedbackRow');
+      const sceneBox = document.getElementById('sceneBox');
+      const sceneCharCard = document.getElementById('sceneCharCard');
+      const sceneStory = document.getElementById('sceneStory');
+      const scenePhotoCard = document.getElementById('scenePhotoCard');
+      const rerollSceneBtn = document.getElementById('rerollSceneBtn');
+      const editSceneToggleBtn = document.getElementById('editSceneToggleBtn');
+      const sceneSavedBadge = document.getElementById('sceneSavedBadge');
+      const sceneEditRow = document.getElementById('sceneEditRow');
+      const sceneInput = document.getElementById('sceneInput');
+      const sceneSaveBtn = document.getElementById('sceneSaveBtn');
       const choiceButtons = Array.from(document.querySelectorAll('.choice-btn'));
       const nextBtn = document.getElementById('nextBtn');
 
@@ -924,6 +1563,8 @@
       const retryMistakesBtn = document.getElementById('retryMistakesBtn');
       const mistakesSection = document.getElementById('mistakesSection');
       const mistakeList = document.getElementById('mistakeList');
+      const masteredStatus = document.getElementById('masteredStatus');
+      const resetProgressBtn = document.getElementById('resetProgressBtn');
 
       // Fisher-Yates shuffle (returns a fresh shuffled copy)
       function shuffle(items) {
@@ -935,6 +1576,24 @@
         return arr;
       }
 
+      // Smart adaptive shuffle: shuffles within priority buckets so weak/unseen words come up more often
+      function smartShuffle(items) {
+        const weak = [];
+        const unseen = [];
+        const mastered = [];
+        for (const item of items) {
+          const st = wordStats[item.word];
+          if (!st) {
+            unseen.push(item);
+          } else if (st.streak >= 2 && st.right > st.wrong) {
+            mastered.push(item);
+          } else {
+            weak.push(item);
+          }
+        }
+        return [...shuffle(weak), ...shuffle(unseen), ...shuffle(mastered)];
+      }
+
       function clearTimer() {
         if (autoAdvanceTimer) {
           clearTimeout(autoAdvanceTimer);
@@ -943,27 +1602,41 @@
       }
 
       function getFilteredPool() {
-        if (selectedLevel === 'ALL') return allNouns;
-        return allNouns.filter((n) => n.level === selectedLevel);
+        return allNouns.filter((n) => {
+          if (selectedLevel !== 'ALL' && n.level !== selectedLevel) return false;
+          if (selectedMode === 'signals') return n._signalMatch === true;
+          if (selectedMode === 'superhero') return n._signalMatch === false;
+          return true;
+        });
       }
 
       function updatePoolLabels() {
         const pool = getFilteredPool();
         poolCountEl.textContent = `${allNouns.length.toLocaleString('vi-VN')} danh từ`;
-        activePoolLabel.textContent = selectedLevel === 'ALL'
-          ? `${pool.length.toLocaleString('vi-VN')} từ (A1–C1)`
-          : `${pool.length.toLocaleString('vi-VN')} từ trình độ ${selectedLevel}`;
+        const modeText = selectedMode === 'signals'
+          ? 'Article Signals'
+          : (selectedMode === 'superhero' ? 'Superhero' : 'Tổng hợp');
+        const lvText = selectedLevel === 'ALL' ? 'A1–C1' : selectedLevel;
+        activePoolLabel.textContent = `${pool.length.toLocaleString('vi-VN')} từ · ${modeText} (${lvText})`;
+
+        let masteredCount = 0;
+        for (const n of pool) {
+          const st = wordStats[n.word];
+          if (st && st.streak >= 2 && st.right > st.wrong) masteredCount++;
+        }
+        masteredStatus.textContent = `Đã nhớ: ${masteredCount}/${pool.length} từ`;
       }
 
       function startRound(customPool) {
         clearTimer();
         const source = Array.isArray(customPool) && customPool.length > 0 ? customPool : getFilteredPool();
-        const shuffled = shuffle(source);
+        const ordered = customPool ? shuffle(source) : smartShuffle(source);
         const count = customPool
-          ? shuffled.length
-          : (roundSize === 'all' ? shuffled.length : Math.min(roundSize, shuffled.length));
+          ? ordered.length
+          : (roundSize === 'all' ? ordered.length : Math.min(roundSize, ordered.length));
 
-        deck = shuffled.slice(0, count);
+        // Shuffle the picked round slice again so weak/unseen words are mixed naturally
+        deck = shuffle(ordered.slice(0, count));
         currentIndex = 0;
         correctCount = 0;
         wrongCount = 0;
@@ -973,6 +1646,13 @@
         summaryView.hidden = true;
         errorView.hidden = true;
         quizView.hidden = false;
+
+        if (deck.length === 0) {
+          quizView.hidden = true;
+          errorView.hidden = false;
+          errorView.innerHTML = '<p>Không có từ nào trong bộ lọc hiện tại. Hãy chọn chế độ hoặc trình độ khác.</p>';
+          return;
+        }
 
         renderQuestion();
       }
@@ -993,19 +1673,146 @@
         articleSlot.textContent = '\u00A0';
         articleSlot.className = 'article-slot';
         nounText.textContent = item.word;
+        meaningRevealedForWord = false;
         meaningText.textContent = item.meaning || '';
         meaningText.classList.toggle('hidden-meaning', !showMeaning);
+
+        if (soundEnabled) {
+          speakGerman(item.word);
+        }
 
         wordLine.classList.remove('entering');
         void wordLine.offsetWidth;
         wordLine.classList.add('entering');
 
         feedbackRow.innerHTML = '';
+        sceneSavedBadge.hidden = true;
         nextBtn.hidden = true;
+
+        // Learn-first -> Test-later:
+        // For unseen words (when Learn-first is ON and not in pure Article Signals mode),
+        // show the Superhero Poster visual upfront so the learner encodes the scene first,
+        // then subsequent encounters hide it for recall testing.
+        const stats = wordStats[item.word];
+        const isUnseen = !stats || (stats.right === 0 && stats.wrong === 0);
+        currentIsLearnStep = Boolean(learnFirstEnabled && isUnseen && selectedMode !== 'signals');
+
+        if (currentIsLearnStep) {
+          phaseBadge.textContent = 'Học mới · Nạp hình';
+          phaseBadge.className = 'phase-badge is-learn';
+          phaseBadge.hidden = false;
+          showSceneCard(item);
+        } else {
+          phaseBadge.textContent = 'Kiểm tra';
+          phaseBadge.className = 'phase-badge is-test';
+          phaseBadge.hidden = !learnFirstEnabled;
+          sceneBox.hidden = true;
+        }
 
         choiceButtons.forEach((btn) => {
           btn.disabled = false;
           btn.className = 'choice-btn';
+        });
+      }
+
+      function renderHighlightedNoun(item) {
+        if (item._signalMatch && item._signal) {
+          const sufLen = item._signal.suffix.length;
+          const stem = item.word.slice(0, item.word.length - sufLen);
+          const ending = item.word.slice(item.word.length - sufLen);
+          nounText.innerHTML = `${escapeHtml(stem)}<span class="signal-hl is-${item.article}">${escapeHtml(ending)}</span>`;
+        } else {
+          nounText.textContent = item.word;
+        }
+      }
+
+      function hashWord(str) {
+        let h = 0;
+        for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0;
+        return Math.abs(h);
+      }
+
+      async function fetchWikiThumbnail(word, meaning) {
+        if (Object.prototype.hasOwnProperty.call(photoCache, word)) {
+          return photoCache[word];
+        }
+        const candidates = [
+          { lang: 'de', title: word }
+        ];
+        if (meaning) {
+          const firstGloss = meaning.split(',')[0].replace(/^(a |an |the |to )/i, '').trim();
+          if (firstGloss) {
+            candidates.push({ lang: 'en', title: firstGloss.charAt(0).toUpperCase() + firstGloss.slice(1) });
+          }
+        }
+        for (const c of candidates) {
+          try {
+            const res = await fetch(`https://${c.lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(c.title)}`);
+            if (!res.ok) continue;
+            const data = await res.json();
+            if (data && data.type !== 'disambiguation' && data.thumbnail && data.thumbnail.source) {
+              photoCache[word] = data.thumbnail.source;
+              saveStore(PHOTO_CACHE_KEY, photoCache);
+              return data.thumbnail.source;
+            }
+          } catch {}
+        }
+        photoCache[word] = null;
+        saveStore(PHOTO_CACHE_KEY, photoCache);
+        return null;
+      }
+
+      function renderSceneText(item) {
+        const saved = wordScenes[item.word];
+        if (saved) {
+          sceneStory.textContent = saved;
+          sceneSavedBadge.textContent = 'Cảnh tự tạo';
+          sceneSavedBadge.hidden = false;
+        } else {
+          const list = SCENE_TEMPLATES[item.article];
+          const idx = (hashWord(item.word) + currentSceneVariant) % list.length;
+          const meaningBit = item.meaning ? ` (${escapeHtml(item.meaning)})` : '';
+          sceneStory.innerHTML = list[idx](escapeHtml(item.word), meaningBit)
+            .replace(/<strong>/g, `<strong class="is-${item.article}">`);
+          sceneSavedBadge.hidden = true;
+        }
+      }
+
+      const CHAR_SHORT_LABELS = {
+        der: 'Superhero',
+        die: 'Queen',
+        das: 'Baby'
+      };
+
+      function showSceneCard(item) {
+        currentSceneVariant = 0;
+        activePhotoWord = item.word;
+
+        sceneBox.className = `scene-box is-${item.article}`;
+        sceneCharCard.className = `scene-char-card is-${item.article}`;
+        sceneCharCard.innerHTML = `${CHARACTER_SVGS[item.article]}<span class="scene-char-label">${CHAR_SHORT_LABELS[item.article]}</span>`;
+
+        renderSceneText(item);
+        sceneEditRow.hidden = true;
+        sceneInput.value = wordScenes[item.word] || '';
+
+        // Render photo placeholder then load real Wikipedia thumbnail
+        scenePhotoCard.innerHTML = `<div class="scene-photo-fallback">${escapeHtml(item.word)}</div>`;
+        sceneBox.hidden = false;
+
+        fetchWikiThumbnail(item.word, item.meaning).then((url) => {
+          if (activePhotoWord !== item.word || !url) return;
+          const cleanUrl = url.split('?')[0];
+          const img = document.createElement('img');
+          img.referrerPolicy = 'no-referrer';
+          img.alt = item.word;
+          img.onload = () => {
+            if (activePhotoWord === item.word) {
+              scenePhotoCard.innerHTML = '';
+              scenePhotoCard.appendChild(img);
+            }
+          };
+          img.src = cleanUrl;
         });
       }
 
@@ -1016,20 +1823,31 @@
         const item = deck[currentIndex];
         const isCorrect = selectedArticle === item.article;
 
+        // Update persistent adaptive stats
+        const prev = wordStats[item.word] || { right: 0, wrong: 0, streak: 0 };
         if (isCorrect) {
           correctCount++;
+          wordStats[item.word] = { right: prev.right + 1, wrong: prev.wrong, streak: prev.streak + 1 };
         } else {
           wrongCount++;
+          wordStats[item.word] = { right: prev.right, wrong: prev.wrong + 1, streak: 0 };
           mistakes.push({ ...item, picked: selectedArticle });
         }
+        saveStore(STATS_KEY, wordStats);
+        updatePoolLabels();
 
         liveCorrect.textContent = `Đúng: ${correctCount}`;
         liveWrong.textContent = `Sai: ${wrongCount}`;
         progressFill.style.transform = `scaleX(${(currentIndex + 1) / deck.length})`;
 
-        // Reveal true article
+        // Reveal true article & highlight signal ending if present
         articleSlot.textContent = item.article;
         articleSlot.className = `article-slot revealed is-${item.article}`;
+        renderHighlightedNoun(item);
+
+        if (soundEnabled) {
+          speakGerman(`${item.article} ${item.word}`);
+        }
 
         // Update buttons
         choiceButtons.forEach((btn) => {
@@ -1044,7 +1862,7 @@
           }
         });
 
-        // Show feedback
+        // Show feedback + technique cue (Signal vs Exception vs Superhero)
         const pill = document.createElement('span');
         pill.className = `feedback-pill ${isCorrect ? 'correct' : 'wrong'}`;
         pill.textContent = isCorrect
@@ -1053,16 +1871,29 @@
 
         const tag = document.createElement('span');
         tag.className = 'mnemonic-tag';
-        tag.textContent = MNEMONICS[item.article];
+        if (item._signalMatch && item._signal) {
+          tag.textContent = `Tín hiệu đuôi -${item._signal.suffix} → ${item.article}`;
+        } else if (item._signal && !item._signalMatch) {
+          tag.textContent = `Ngoại lệ đuôi -${item._signal.suffix} · Dùng ${MNEMONICS[item.article]}`;
+        } else {
+          tag.textContent = MNEMONICS[item.article];
+        }
 
         feedbackRow.innerHTML = '';
         feedbackRow.appendChild(pill);
         feedbackRow.appendChild(tag);
 
+        // Show Superhero Visual Scene card if already in Learn step, Superhero mode, on any mistake, or custom scene exists
+        const hasScene = Boolean(wordScenes[item.word]);
+        const showScene = currentIsLearnStep || !isCorrect || hasScene || selectedMode === 'superhero';
+        if (showScene && (currentIsLearnStep || !item._signalMatch || selectedMode === 'superhero')) {
+          if (sceneBox.hidden) showSceneCard(item);
+        }
+
         nextBtn.textContent = currentIndex === deck.length - 1 ? 'Xem kết quả →' : 'Tiếp theo →';
         nextBtn.hidden = false;
 
-        if (isCorrect) {
+        if (isCorrect && !currentIsLearnStep && selectedMode !== 'superhero' && !hasScene) {
           autoAdvanceTimer = setTimeout(() => {
             goNext();
           }, 950);
@@ -1155,8 +1986,83 @@
       restartBtn.addEventListener('click', () => startRound());
 
       retryMistakesBtn.addEventListener('click', () => {
-        const missedWords = mistakes.map(({ article, word, meaning, level }) => ({ article, word, meaning, level }));
+        const missedWords = mistakes.map(({ article, word, meaning, level, _signal, _signalMatch }) => ({
+          article, word, meaning, level, _signal, _signalMatch
+        }));
         startRound(missedWords);
+      });
+
+      modeGroup.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-mode]');
+        if (!btn) return;
+        selectedMode = btn.dataset.mode;
+        modeGroup.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+        // Auto-open cheat sheet when entering Article Signals mode for convenience
+        if (selectedMode === 'signals' && signalsSheet.hidden) {
+          signalsSheet.hidden = false;
+          signalsSheetToggle.setAttribute('aria-pressed', 'true');
+        }
+        updatePoolLabels();
+        startRound();
+      });
+
+      learnFirstToggle.addEventListener('click', () => {
+        learnFirstEnabled = !learnFirstEnabled;
+        learnFirstToggle.setAttribute('aria-pressed', String(learnFirstEnabled));
+        renderQuestion();
+      });
+
+      signalsSheetToggle.addEventListener('click', () => {
+        const isNowOpen = signalsSheet.hidden;
+        signalsSheet.hidden = !isNowOpen;
+        signalsSheetToggle.setAttribute('aria-pressed', String(isNowOpen));
+      });
+
+      rerollSceneBtn.addEventListener('click', () => {
+        const item = deck[currentIndex];
+        if (!item) return;
+        clearTimer();
+        delete wordScenes[item.word];
+        saveStore(SCENES_KEY, wordScenes);
+        currentSceneVariant++;
+        renderSceneText(item);
+      });
+
+      editSceneToggleBtn.addEventListener('click', () => {
+        clearTimer();
+        const willOpen = sceneEditRow.hidden;
+        sceneEditRow.hidden = !willOpen;
+        if (willOpen) sceneInput.focus();
+      });
+
+      function saveCurrentScene() {
+        const item = deck[currentIndex];
+        if (!item) return;
+        const text = sceneInput.value.trim();
+        if (text) {
+          wordScenes[item.word] = text;
+        } else {
+          delete wordScenes[item.word];
+        }
+        saveStore(SCENES_KEY, wordScenes);
+        renderSceneText(item);
+        sceneEditRow.hidden = true;
+      }
+
+      sceneSaveBtn.addEventListener('click', saveCurrentScene);
+      sceneInput.addEventListener('focus', () => clearTimer());
+      sceneInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          saveCurrentScene();
+        }
+      });
+
+      resetProgressBtn.addEventListener('click', () => {
+        wordStats = {};
+        saveStore(STATS_KEY, wordStats);
+        updatePoolLabels();
+        startRound();
       });
 
       levelGroup.addEventListener('click', (e) => {
@@ -1177,20 +2083,54 @@
         startRound();
       });
 
+      soundToggle.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+        if (!soundEnabled && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      });
+
+      speakBtn.addEventListener('click', () => {
+        const item = deck[currentIndex];
+        if (!item) return;
+        speakGerman(answered ? `${item.article} ${item.word}` : item.word);
+      });
+
+      nounText.addEventListener('click', () => {
+        if (!showMeaning) {
+          meaningRevealedForWord = !meaningRevealedForWord;
+          meaningText.classList.toggle('hidden-meaning', !meaningRevealedForWord);
+        } else {
+          const item = deck[currentIndex];
+          if (item) speakGerman(answered ? `${item.article} ${item.word}` : item.word);
+        }
+      });
+
       meaningToggle.addEventListener('click', () => {
         showMeaning = !showMeaning;
         meaningToggle.setAttribute('aria-pressed', String(showMeaning));
-        meaningText.classList.toggle('hidden-meaning', !showMeaning);
+        meaningText.classList.toggle('hidden-meaning', !showMeaning && !meaningRevealedForWord);
       });
 
       document.addEventListener('keydown', (e) => {
         if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (document.activeElement === sceneInput) return;
+        const key = e.key.toLowerCase();
         if (!quizView.hidden) {
+          if (key === 'r') {
+            const item = deck[currentIndex];
+            if (item) speakGerman(answered ? `${item.article} ${item.word}` : item.word);
+            return;
+          }
           if (!answered) {
-            if (e.key === '1') handleAnswer('der');
-            else if (e.key === '2') handleAnswer('die');
-            else if (e.key === '3') handleAnswer('das');
-          } else if (e.key === 'Enter' || e.key === ' ') {
+            if (key === '1' || key === 'f') handleAnswer('der');
+            else if (key === '2' || key === 'j') handleAnswer('die');
+            else if (key === '3' || e.key === ' ') {
+              if (e.key === ' ') e.preventDefault();
+              handleAnswer('das');
+            }
+          } else if (e.key === 'Enter') {
             e.preventDefault();
             goNext();
           }
@@ -1203,19 +2143,28 @@
 
       // Boot
       async function init() {
+        let rawList = [];
         if (Array.isArray(window.ARTIKEL_NOUNS) && window.ARTIKEL_NOUNS.length > 0) {
-          allNouns = window.ARTIKEL_NOUNS;
+          rawList = window.ARTIKEL_NOUNS;
         } else {
           try {
             const res = await fetch('nouns.json');
             if (!res.ok) throw new Error('HTTP ' + res.status);
-            allNouns = await res.json();
+            rawList = await res.json();
           } catch (err) {
             quizView.hidden = true;
             errorView.hidden = false;
             return;
           }
         }
+        allNouns = rawList.map((n) => {
+          const sig = detectSignal(n.word);
+          return {
+            ...n,
+            _signal: sig,
+            _signalMatch: Boolean(sig && sig.article === n.article)
+          };
+        });
         updatePoolLabels();
         startRound();
       }
